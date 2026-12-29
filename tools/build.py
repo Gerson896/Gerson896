@@ -198,7 +198,30 @@ class Ctx:
         return self.frame(x, y, w, h) + T(x + size, y + h * .65, label, size, VCR) + self.arrow(x + w - size * 1.6, y + h * .65, size * .72)
 
 SPIN = "@keyframes s{to{transform:rotate(360deg)}}"
-SWAY = "@keyframes a{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}"
+SWAY = "@keyframes a{from{transform:rotate(-13deg) scale(.96)}to{transform:rotate(13deg) scale(1.05)}}"
+BLINK = "@keyframes b{50%{opacity:0}}.cur{animation:b 1.1s steps(1) infinite}"
+# corte horizontal tipo VHS sobre las imágenes
+GLITCH = ("@keyframes j{0%,84%,99%,100%{transform:none;opacity:0}85%{transform:translateX(26px);opacity:1}88%{transform:translateX(-18px);opacity:1}91%{transform:translateX(10px);opacity:1}94%{transform:translateX(-5px);opacity:1}}"
+          ".j{opacity:0;animation:j 5s steps(1) infinite}")
+
+def twinkle(c, pts):
+    """Destellos en cruz que aparecen y desaparecen."""
+    o = ""
+    for i, (x, y, r) in enumerate(pts):
+        u = r / 3
+        o += (f'<path class="w" style="transform-origin:{x:g}px {y:g}px;animation-delay:-{i*.7:.1f}s" '
+              f'd="M{x-u/2:.1f} {y-r:.1f}h{u:.1f}v{r-u/2:.1f}h{r-u/2:.1f}v{u:.1f}h-{r-u/2:.1f}v{r-u/2:.1f}h-{u:.1f}v-{r-u/2:.1f}h-{r-u/2:.1f}v-{u:.1f}h{r-u/2:.1f}z"/>')
+    return o
+TWINKLE = "@keyframes w{0%,100%{transform:scale(0) rotate(0)}50%{transform:scale(1) rotate(90deg)}}.w{animation:w 3.4s ease-in-out infinite}"
+
+def glitch_img(c, u, x, y, w, h, n):
+    """La imagen y, encima, dos franjas suyas que saltan de lado."""
+    o = f'<clipPath id="fr{n}"><rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}"/></clipPath><g clip-path="url(#fr{n})">'
+    o += f'<image id="im{n}" href="{u}" x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}"/>'
+    for k, (a, b) in enumerate(((.2, .13), (.62, .1))):
+        o += (f'<clipPath id="c{n}{k}"><rect x="{x-40:g}" y="{y+h*a:g}" width="{w+80:g}" height="{h*b:g}"/></clipPath>'
+              f'<g clip-path="url(#c{n}{k})"><g class="j" style="animation-delay:-{k*.12+n*1.3:.2f}s"><rect class="jb" x="{x-40:g}" y="{y+h*a:g}" width="{w+80:g}" height="{h*b:g}" fill="{c.paper}"/><use href="#im{n}"/></g></g>')
+    return o + "</g>"
 
 def spin(x, y, secs, rev=False):
     return f' style="transform-origin:{x:g}px {y:g}px;animation:s {secs}s linear infinite{" reverse" if rev else ""}"'
@@ -215,8 +238,9 @@ def hero(c):
     ah, bh = aw * A.height / A.width, bw * B.height / B.width
     ax, ay = W - aw + (22 if c.m else 26), -ah * (.34 if c.m else .42)
     bx, by = -bw * (.26 if c.m else .2), H - bh * (.60 if c.m else .66)
-    o = c.img(uri(A, c.dark), ax, ay, aw, ah, sway(ax + aw * .7, ay + ah * .45, 14))
-    o += c.img(uri(B, c.dark), bx, by, bw, bh, sway(bx + bw * .4, by + bh * .6, 17, True))
+    o = c.img(uri(A, c.dark), ax, ay, aw, ah, sway(ax + aw * .7, ay + ah * .45, 5))
+    o += c.img(uri(B, c.dark), bx, by, bw, bh, sway(bx + bw * .4, by + bh * .6, 6, True))
+    o += twinkle(c, [(W*.3,H*.16,9),(W*.55,H*.1,6),(W*.12,H*.3,7),(W*.62,H*.8,10),(W*.86,H*.62,8),(W*.44,H*.9,6),(W*.93,H*.88,6),(W*.7,H*.2,5)])
     # portátil
     lw = 92 if c.m else 124
     lh = lw * .62
@@ -249,8 +273,11 @@ def hero(c):
     ts = 12.5 if c.m else 18
     tw = VCR.width(tag, ts, ts * .06)
     o += f'<rect x="{cx-tw/2-10:g}" y="{ty-ts*1.15:g}" width="{tw+20:g}" height="{ts*1.7:g}" fill="{c.paper}"/>' + T(cx, ty, tag, ts, VCR, "middle", op=.75)
+    # tapa que se retira letra a letra: el subtítulo se escribe solo
+    step = (tw + ts * .06) / len(tag)
+    o += f'<clipPath id="tc"><rect x="{cx-tw/2-2:g}" y="{ty-ts*1.2:g}" width="{tw+ts:g}" height="{ts*1.8:g}"/></clipPath><g clip-path="url(#tc)"><g class="ty"><rect x="{cx-tw/2:g}" y="{ty-ts*1.15:g}" width="{tw+12:g}" height="{ts*1.7:g}" fill="{c.paper}"/><rect x="{cx-tw/2:g}" y="{ty-ts*.85:g}" width="{ts*.5:g}" height="{ts:g}"/></g></g>'
     o += f'<rect y="{H-1.5}" width="{W}" height="1.5"/>'
-    css = SWAY + ("@keyframes b{50%{opacity:0}}.cur{animation:b 1.1s steps(1) infinite}"
+    css = SWAY + TWINKLE + BLINK + (f"@keyframes ty{{0%{{transform:none}}30%,90%{{transform:translateX({tw+ts:.0f}px)}}100%{{transform:none}}}}.ty{{transform:translateX({tw+ts:.0f}px);animation:ty 9s steps({len(tag)}) infinite}}"
         "@keyframes k0{0%,6%{opacity:0}7%,100%{opacity:1}}@keyframes k1{0%,11%{opacity:0}12%,100%{opacity:1}}@keyframes k2{0%,16%{opacity:0}17%,100%{opacity:1}}"
         ".k{animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:steps(1)}.k0{animation-name:k0}.k1{animation-name:k1}.k2{animation-name:k2}"
         "@keyframes g{0%,92%,100%{transform:none}93%{transform:translateX(9px)}95%{transform:translateX(-6px)}97%{transform:translateX(3px)}}"
@@ -272,8 +299,16 @@ def nav(c, i):
     o = c.frame(x, y, bw, bh) + f'<rect x="{x:g}" y="{y+bh-(3 if c.m else 5):g}" width="{bw:g}" height="{3 if c.m else 5}"/>'
     o += T(tx, y + bh * .6, label, fs, VCR, ls=fs * .04)
     if not c.m:
-        o += c.arrow(tx + tw + fs * .6, y + bh * .6, fs * .7)
-    return c.svg(h, o, w=w)
+        o += c.arrow(tx + tw + fs * .6, y + bh * .6, fs * .7, ' class="hop"')
+    o += f'<clipPath id="n"><rect x="{x:g}" y="{y:g}" width="{bw:g}" height="{bh:g}"/></clipPath><g clip-path="url(#n)"><rect class="sw" style="animation-delay:{i*.45:g}s;mix-blend-mode:difference" x="{x-bw:g}" y="{y:g}" width="{bw:g}" height="{bh:g}" fill="#fff"/></g>'
+    return c.svg(h, o, f"@keyframes sw{{0%,60%{{transform:none}}80%{{transform:translateX({bw:.0f}px)}}100%{{transform:translateX({2*bw:.0f}px)}}}}.sw{{animation:sw 5s cubic-bezier(.7,0,.3,1) infinite}}"
+                 "@keyframes hop{50%{transform:translate(3px,-3px)}}.hop{animation:hop .9s steps(2) infinite}", w=w)
+
+def scanline(c, x, y, w):
+    return f'<rect class="v" x="{x:g}" y="{y:g}" width="{w:g}" height="5" fill="{c.paper}"/>'
+
+def scan_css(h, secs=4):
+    return f"@keyframes v{{to{{transform:translateY({h-5:g}px)}}}}.v{{animation:v {secs}s linear infinite}}"
 
 def about(c):
     p, W = c.pad, c.W
@@ -284,14 +319,14 @@ def about(c):
         b, y = c.win(p, 14, ww, ph, "propiedades.sys")
         iw, ih = ww - 3, ph - (y - 14) - 4
         ht = halftone(photo.crop((60, 100, 900, 800)), round(iw * 2), round(ih * 2), c.dark, 6, 1.15 if c.dark else .75)
-        o = b + c.img(uri(ht, c.dark), p + 1.5, y + 2, iw, ih)
+        o = b + glitch_img(c, uri(ht, c.dark), p + 1.5, y + 2, iw, ih, 0) + scanline(c, p + 1.5, y + 2, iw)
         y2 = 14 + ph + 12
         body, yy = "", y2 + 66
         for s in BIO:
             t, yy = para(p + 16, yy, s, fs, ww - 32, 1.5, .88); body += t; yy += 10
         h2 = yy - y2 + 2
         b, _ = c.win(p, y2, ww, h2, "biografia.txt")
-        return c.svg(y2 + h2 + 14, o + b + body)
+        return c.svg(y2 + h2 + 14, o + b + body, GLITCH + scan_css(ih))
     H, y0, h = 470, 24, 422
     lw = 540
     b1, y = c.win(p, y0, lw, h, "biografia.txt")
@@ -304,7 +339,8 @@ def about(c):
     b2, y = c.win(x2, y0, w2, h, "propiedades.sys")
     iw, ih = w2 - 3, y0 + h - y - 4
     ht = halftone(photo.crop((230, 110, 900, 800)), round(iw * 1.8), round(ih * 1.8), c.dark, 6, 1.15 if c.dark else .75)
-    return c.svg(H, o + b2 + c.img(uri(ht, c.dark), x2 + 1.5, y + 2.5, iw, ih))
+    o += f'<rect class="cur" x="{p+28+VCR.width("Sobre mí",38,38*.06)+10:g}" y="{y+56-31:g}" width="17" height="33"/>'
+    return c.svg(H, o + b2 + glitch_img(c, uri(ht, c.dark), x2 + 1.5, y + 2.5, iw, ih, 0) + scanline(c, x2 + 1.5, y + 2.5, iw), GLITCH + BLINK + scan_css(ih))
 
 def ticker(c):
     H, fs = (44, 13) if c.m else (64, 19)
@@ -316,7 +352,7 @@ def ticker(c):
     n = math.ceil(c.W / x) + 1
     body = f'<g class="t">' + "".join(f'<g transform="translate({i*x:g} 0)">{o}</g>' for i in range(n)) + "</g>"
     body += f'<rect y="4" width="{c.W}" height="1.5"/><rect y="{H-5.5}" width="{c.W}" height="1.5"/>'
-    return c.svg(H, body, f"@keyframes t{{to{{transform:translateX(-{x:.1f}px)}}}}.t{{animation:t {x/45:.0f}s linear infinite}}")
+    return c.svg(H, body, f"@keyframes t{{to{{transform:translateX(-{x:.1f}px)}}}}.t{{animation:t {x/80:.0f}s linear infinite}}")
 
 def title(c, text, art, sub):
     """Cabecera de sección: título VCR sobre un recorte que gira."""
@@ -327,24 +363,26 @@ def title(c, text, art, sub):
         im = cutout("flower.png", 420 if c.m else 760)
         w = 185 if c.m else 325
         h = w * im.height / im.width
-        o = c.img(uri(im, c.dark), cx - w / 2, cy - h / 2, w, h, spin(cx, cy, 120))
+        o = c.img(uri(im, c.dark), cx - w / 2, cy - h / 2, w, h, spin(cx, cy, 24))
     else:
         o = ""
-        w = 140 if c.m else 290
+        w = 128 if c.m else 235
         for n, x, y, rev in (("cd-a.png", W * .09, H * .5, False), ("cd-b.png", W * .91, H * .5, True)):
             l, a = disc(n, 300 if c.m else 480)
             if not c.dark: l = ImageOps.invert(l)
             m = ImageChops.multiply(l, a)
             h = w * m.height / m.width
-            o += c.img(uri(m, c.dark), x - w / 2, y - h / 2, w, h, sway(x, y, 16, rev))
+            o += c.img(uri(m, c.dark), x - w / 2, y - h / 2, w, h, spin(x, y, 18, rev))
     tw = VCR.width(text, fs, fs * .06)
     o += f'<rect x="{cx-tw/2-fs*.4:g}" y="{cy-fs*.62:g}" width="{tw+fs*.8:g}" height="{fs*1.24:g}" fill="{c.paper}"/>'
-    o += T(cx, cy + fs * .34, text, fs, VCR, "middle")
+    adv = (tw + fs * .06) / len(text)
+    for i, ch in enumerate(text):
+        o += T(cx - tw / 2 + i * adv, cy + fs * .34, ch, fs, VCR, extra=f' class="ola" style="animation-delay:{i*.09:.2f}s"')
     ss = 11.5 if c.m else 17
     sw = VCR.width(sub, ss, ss * .06)
     sy = cy + fs * 1.06
     o += f'<rect x="{cx-sw/2-8:g}" y="{sy-ss*1.1:g}" width="{sw+16:g}" height="{ss*1.6:g}" fill="{c.paper}"/>' + T(cx, sy, sub, ss, VCR, "middle", op=.8)
-    return c.svg(H, o, SPIN + SWAY)
+    return c.svg(H, o, SPIN + f"@keyframes ola{{0%,30%,100%{{transform:none}}12%{{transform:translateY(-{fs*.2:.0f}px)}}}}.ola{{animation:ola 3s ease-in-out infinite}}")
 
 def work(c, i):
     d, p, W = WORKS[i], c.pad, c.W
@@ -361,22 +399,27 @@ def work(c, i):
         half = 215 * (373 / 190 if c.m else 470 / 301)
         src = src.crop((round(512 - half), 65, round(512 + half), 495))
     label = d["id"] + ".exe"
-    scan = "@keyframes v{from{transform:translateY(0)}to{transform:translateY(%gpx)}}.v{animation:v 5s linear infinite}"
+    def load(x, y, w, h):
+        """Barra de carga por bloques en la cabecera de la ventana."""
+        n, g = 10, w / 10
+        return "".join(f'<rect class="ld" style="animation-delay:{k*.16+i*.5:.2f}s" x="{x+k*g:g}" y="{y:g}" width="{g*.7:g}" height="{h}"/>' for k in range(n))
+    css = GLITCH + ("@keyframes ld{0%,8%{opacity:.18}10%,70%{opacity:1}75%,100%{opacity:.18}}.ld{opacity:.18;animation:ld 4s linear infinite}"
+                    "@keyframes pu{50%{opacity:.35}}.pu{animation:pu 1.6s steps(2) infinite}")
     if c.m:
         ww, ih = W - 2 * p, 190
         _, y = c.win(p, 8, ww, 100, label)
         iw = ww - 3
         ht = halftone(src, round(iw * 2), ih * 2, c.dark, cell, gam)
-        o = c.img(uri(ht, c.dark), p + 1.5, y + 2, iw, ih) + f'<rect class="v" x="{p+1.5}" y="{y+2:g}" width="{iw}" height="3" fill="{c.paper}"/>'
+        o = glitch_img(c, uri(ht, c.dark), p + 1.5, y + 2, iw, ih, i + 1) + scanline(c, p + 1.5, y + 2, iw) + load(W - p - 92, 18, 82, 10)
         yy = y + ih + 28
         o += f'<rect x="{p}" y="{y+ih+2:g}" width="{ww}" height="1.5"/>'
         o += T(p + 16, yy, d["kind"], 11.5, VCR, op=.7); yy += 30
         o += T(p + 16, yy, d["title"], 25, VCR); yy += 26
         t, yy = para(p + 16, yy, d["desc"], 14.5, ww - 32, 1.45, .88); o += t
         o += T(p + 16, yy + 4, d["tech"], 11.5, VCR, op=.7); yy += 20
-        o += c.cta(p + 16, yy, d["cta"], 12.5); yy += 46
+        o += f'<g class="pu">{c.cta(p + 16, yy, d["cta"], 12.5)}</g>'; yy += 46
         b, _ = c.win(p, 8, ww, yy - 8, label)
-        return c.svg(yy + 8, b + o, scan % (ih - 3))
+        return c.svg(yy + 8, b + o, css + scan_css(ih))
     H, h, y0 = 372, 352, 10
     ww = W - 2 * p
     b, y = c.win(p, y0, ww, h, label)
@@ -385,35 +428,37 @@ def work(c, i):
     ix = W - p - iw - 1.5 if flip else p + 1.5
     tx = p + 30 if flip else p + iw + 34
     ht = halftone(src, round(iw * 1.8), round(ih * 1.8), c.dark, cell, gam)
-    o = b + c.img(uri(ht, c.dark), ix, y + 2.5, iw, ih)
-    o += f'<rect class="v" x="{ix:g}" y="{y+2.5:g}" width="{iw}" height="4" fill="{c.paper}"/>'
+    o = b + glitch_img(c, uri(ht, c.dark), ix, y + 2.5, iw, ih, i + 1) + load(W - p - 176, y0 + 14, 160, 14)
+    o += scanline(c, ix, y + 2.5, iw)
     o += f'<rect x="{ix-1.5 if flip else ix+iw:g}" y="{y:g}" width="1.5" height="{y0+h-y:g}"/>'
     yy = y + 46
     o += T(tx, yy, d["kind"], 16, VCR, op=.7); yy += 48
     o += T(tx, yy, d["title"], 40, VCR); yy += 40
     t, yy = para(tx, yy, d["desc"], 21, ww - iw - 66, 1.42, .88); o += t
     o += T(tx, yy + 8, d["tech"], 16, VCR, op=.7)
-    o += c.cta(tx, y0 + h - 66, d["cta"], 17)
-    return c.svg(H, o, scan % (ih - 4))
+    o += f'<g class="pu">{c.cta(tx, y0 + h - 66, d["cta"], 17)}</g>'
+    return c.svg(H, o, css + scan_css(ih))
+
+HOP = "@keyframes hop{50%{transform:translate(5px,-5px)}}.hop{animation:hop .9s steps(2) infinite}"
 
 def mini(c, i):
     d, p, W = MINI[i], c.pad, c.W
     ww = W - 2 * p
     if c.m:
-        o = T(p + 16, 42, d["title"], 19, VCR) + c.arrow(W - p - 30, 42, 13)
+        o = T(p + 16, 42, d["title"], 19, VCR) + c.arrow(W - p - 30, 42, 13, ' class="hop"')
         t, yy = para(p + 16, 66, d["desc"], 14.5, ww - 32, 1.45, .88)
         o += t + T(p + 16, yy + 4, d["tech"], 11, VCR, op=.7)
-        return c.svg(yy + 28, c.frame(p, 8, ww, yy + 12) + o)
-    o = c.frame(p, 8, ww, 112) + T(p + 28, 56, d["title"], 28, VCR) + c.arrow(W - p - 48, 54, 20)
+        return c.svg(yy + 28, c.frame(p, 8, ww, yy + 12) + o, HOP)
+    o = c.frame(p, 8, ww, 112) + T(p + 28, 56, d["title"], 28, VCR) + c.arrow(W - p - 48, 54, 20, ' class="hop"')
     o += T(p + 28, 94, d["desc"], 20, op=.88) + T(W - p - 28, 94, d["tech"], 14, VCR, "end", op=.7)
-    return c.svg(128, o)
+    return c.svg(128, o, HOP)
 
 def stack(c):
     p, W = c.pad, c.W
     ww, y0 = W - 2 * p, 16
     fs, ls = (14, 11.5) if c.m else (21, 16)
     ch = fs * 2
-    o, yy = "", y0 + (52 if c.m else 74)
+    o, yy, k = "", y0 + (52 if c.m else 74), 0
     for n, (lab, items) in enumerate(STACK):
         if n:
             o += f'<rect x="{p}" y="{yy:g}" width="{ww}" height="1" opacity=".4"/>'; yy += 14 if c.m else 20
@@ -426,10 +471,10 @@ def stack(c):
             w = HELV.width(it, fs) + fs * 1.4
             if x + w > W - p - 14:
                 x = x0; yy += ch + 8
-            o += c.frame(x, yy, w, ch) + T(x + fs * .7, yy + ch * .67, it, fs); x += w + (8 if c.m else 12)
+            o += c.frame(x, yy, w, ch) + T(x + fs * .7, yy + ch * .67, it, fs) + f'<rect class="on" style="animation-delay:{k*.22:.2f}s;mix-blend-mode:difference" x="{x:g}" y="{yy:g}" width="{w:g}" height="{ch}" fill="#fff" opacity="0"/>'; k += 1; x += w + (8 if c.m else 12)
         yy += ch + (14 if c.m else 20)
     b, _ = c.win(p, y0, ww, yy - y0, "stack.sys")
-    return c.svg(yy + 16, b + o)
+    return c.svg(yy + 16, b + o, f"@keyframes on{{0%,8%{{opacity:1}}9%,100%{{opacity:0}}}}.on{{animation:on {k*.22+.6:.1f}s linear infinite}}")
 
 def certs_top(c):
     b, h = c.bar(c.pad, 0, c.W - 2 * c.pad, "certificates.exe")
@@ -450,7 +495,27 @@ def cert(c, i):
         o = T(p + 28, 39, f"{i+1:02}", 16, VCR, op=.6) + T(p + 74, 39, name, 21)
         o += T(W - p - 128, 38, org, 15, VCR, "end", op=.7) + T(W - p - 112, 38, yr, 15, VCR, op=.7) + c.arrow(W - p - 44, 38, 14)
     o += f'<rect x="{p}" y="{H-1.5}" width="{W-2*p}" height="1.5"/>' if last else f'<rect x="{p}" y="{H-1}" width="{W-2*p}" height="1" opacity=".4"/>'
-    return c.svg(H, o + sides(c, H))
+    n = len(CERTS)
+    o += f'<rect class="on" style="animation-delay:{i*.5:g}s;mix-blend-mode:difference" x="{p}" width="{W-2*p}" height="{H}" fill="#fff" opacity="0"/>'
+    return c.svg(H, o + sides(c, H), f"@keyframes on{{0%,{100/n-.5:.1f}%{{opacity:1}}{100/n:.1f}%,100%{{opacity:0}}}}.on{{animation:on {n*.5:g}s linear infinite}}")
+
+def saver(c):
+    """Salvapantallas de VHS: el monograma GC del portafolio rebota en la ventana."""
+    p, W = c.pad, c.W
+    ww, h, y0 = W - 2 * p, 190 if c.m else 330, 16
+    b, y = c.win(p, y0, ww, h, "screensaver.exe")
+    ih, iw = y0 + h - y - 2, ww - 3
+    u = 5 if c.m else 10                          # lado del píxel del monograma
+    rows = [(".XXX...XXX..."), ("X...X.X...X.."), ("X.....X......"), ("X.XXX.X......"), ("X...X.X......"), ("X...X.X...X.."), (".XXX...XXX..X")]
+    mark = "".join(f"M{q*u} {j*u}h{u}v{u}h-{u}z" for j, row in enumerate(rows) for q, ch in enumerate(row) if ch == "X")
+    dx, dy = iw - 13 * u, ih - 7 * u
+    o = "".join(f'<rect x="{p+1.5}" y="{y+k*(8 if c.m else 12):g}" width="{iw}" height="1" opacity=".16"/>' for k in range(1, int(ih / (8 if c.m else 12)) + 1))
+    for k, op in ((3, .15), (2, .3), (1, .5), (0, 1)):   # estela
+        o += f'<g transform="translate({p+1.5} {y:g})" opacity="{op}"><g class="bx" style="animation-delay:-{8-k*.16:.2f}s"><g class="by" style="animation-delay:-{8-k*.16:.2f}s"><path d="{mark}"/></g></g></g>'
+    fs = 11 if c.m else 16
+    o += f'<g class="cur">{T(W-p-(10 if c.m else 18), y0+(19 if c.m else 27), "PLAY", fs, VCR, "end")}</g>'
+    return c.svg(y0 + h + 8, b + o, BLINK + f"@keyframes bx{{to{{transform:translateX({dx:g}px)}}}}@keyframes by{{to{{transform:translateY({dy:g}px)}}}}"
+                 ".bx{animation:bx 5.3s linear infinite alternate}.by{animation:by 2.9s linear infinite alternate}")
 
 def contact(c):
     p, W = c.pad, c.W
@@ -461,8 +526,9 @@ def contact(c):
     ax, ay = W - aw * .72, H - ah * .72
     bx, by = -bw * .3, (H - bh) / 2
     # star-a llega cortada por su lado derecho: se refleja para que el corte quede fuera
-    o = f'<g transform="translate({2*bx+bw:g} 0) scale(-1 1)">' + c.img(uri(B, c.dark), bx, by, bw, bh, sway(bx + bw * .6, by + bh * .5, 15)) + "</g>"
-    o += c.img(uri(A, c.dark), ax, ay, aw, ah, sway(ax + aw * .4, ay + ah * .6, 18, True))
+    o = f'<g transform="translate({2*bx+bw:g} 0) scale(-1 1)">' + c.img(uri(B, c.dark), bx, by, bw, bh, sway(bx + bw * .6, by + bh * .5, 5)) + "</g>"
+    o += c.img(uri(A, c.dark), ax, ay, aw, ah, sway(ax + aw * .4, ay + ah * .6, 6, True))
+    o += twinkle(c, [(W*.2,H*.12,8),(W*.5,H*.1,6),(W*.8,H*.14,10),(W*.93,H*.34,7),(W*.3,H*.92,8),(W*.55,H*.9,6)])
     ww, wh = (316, 150) if c.m else (600, 216)
     x, y = (W - ww) / 2, (H - wh) / 2
     o += f'<rect x="{x:g}" y="{y:g}" width="{ww}" height="{wh}" fill="{c.paper}"/>'
@@ -471,7 +537,7 @@ def contact(c):
     o += b + T(x + a * .75, yy + a * 1.35, "Ahora o nunca.", a, VCR) + T(x + a * .75, yy + a * 2.45, "¡Contáctame!", a, VCR)
     o += f'<rect class="cur" x="{x+a*.75+VCR.width("¡Contáctame!",a,a*.06)+a*.2:g}" y="{yy+a*1.72:g}" width="{a*.42:g}" height="{a*.8:g}"/>'
     o += T(x + a * .75, yy + a * 2.45 + s * 1.7, "¿Tienes una idea, proyecto o propuesta? Hablemos.", s * (.84 if c.m else 1), op=.85)
-    return c.svg(H, o, SWAY + "@keyframes b{50%{opacity:0}}.cur{animation:b 1.1s steps(1) infinite}")
+    return c.svg(H, o, SWAY + TWINKLE + BLINK)
 
 # ───────────────────────── SALIDA ─────────────────────────
 def emit(name, fn, *a):
@@ -502,6 +568,7 @@ def main():
         add(d["id"], f'{d["title"]}: {d["desc"]} {d["tech"]}', work, i, link=d["link"])
     for i, d in enumerate(MINI):
         add(d["id"], f'{d["title"]}: {d["desc"]} {d["tech"]}', mini, i, link=d["link"])
+    add("saver", "Monograma GC rebotando como un salvapantallas", saver)
     add("stack", "Stack. " + ". ".join(f'{a.capitalize()}: {", ".join(b)}' for a, b in STACK), stack)
     R.append(pic("actividad", "Actividad en GitHub durante el último año"))
     add("certs", "Certificaciones", title, "Credenciales", "cd", f"{len(CERTS)} CERTIFICACIONES VERIFICABLES")

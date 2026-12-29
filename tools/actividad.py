@@ -52,7 +52,8 @@ def draw(days, dark, mob):
         if c < 0: continue
         x, y = p + in_ + (c + .5) * cell, top + ((d.weekday() + 1) % 7 + .5) * cell
         rad = cell * (.09, .24, .33, .42, .5)[lvl]
-        anim = f' class="p" style="animation-delay:{c*.05:.2f}s"' if lvl else ' opacity=".55"'
+        # una ola recorre toda la cuadrícula; los días con actividad laten más fuerte
+        anim = f' class="{"p" if lvl else "q"}" style="transform-origin:{x:.1f}px {y:.1f}px;animation-delay:{c*.06+d.weekday()*.04:.2f}s"'
         o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rad:.2f}"{anim}/>'
         if d.month != seen and d.day <= 7:
             seen = d.month
@@ -61,7 +62,7 @@ def draw(days, dark, mob):
     h = top + cell * 7 + fs * 2.6 - y0
     o += f'<rect x="{p+.75}" y="{y0+.75}" width="{W-2*p-1.5}" height="{h-1.5:.1f}" fill="none" stroke="{ink}" stroke-width="1.5"/>'
     H = y0 + h + 8
-    css = "@keyframes p{0%,12%,100%{opacity:1}6%{opacity:.25}}.p{animation:p 7s ease-in-out infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+    css = "@keyframes p{0%,24%,100%{transform:none}12%{transform:scale(1.7)}}.p{animation:p 4s ease-in-out infinite}@keyframes q{0%,24%,100%{transform:none;opacity:.55}12%{transform:scale(3.6);opacity:1}}.q{opacity:.55;animation:q 4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.1f}" width="{W}" height="{H:.1f}" fill="{ink}"><style>{css}</style><rect width="{W}" height="{H:.1f}" fill="{paper}"/>{o}</svg>'
 
 days = fetch()

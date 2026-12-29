@@ -1,135 +1,28 @@
-# Hola 👋
-
-### Aquí puedes encontrar todos los proyectos en los que estoy trabajando
-
-Gerson Chamorro
-
----
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8A2BE2,100:00C9FF&height=200&section=header&text=Gerson%20Chamorro&fontSize=40&fontAlignY=35&animation=fadeIn&fontColor=ffffff"/>
-
-<div align="center">
-
-## About Me
-
-Full Stack Developer enfocado en desarrollo web, cloud y sistemas con inteligencia artificial.  
-Experiencia en construcción de aplicaciones escalables, interfaces modernas y soluciones backend.
-
-<br>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1000&color=58A6FF&center=true&vCenter=true&width=500&lines=AI+%2B+Web+Development;Cloud+Computing;Software+Architecture;Performance+Optimization"/>
-
-<br><br>
-
-<img src="https://img.shields.io/badge/AI-Web-blue?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Cloud-Computing-0A66C2?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Architecture-Optimization-6f42c1?style=for-the-badge"/>
-
----
-
-## Repositories
-
-<a href="https://gerson-chamorro-portfolio.web.app/">
-  <img src="https://img.shields.io/badge/View%20Portfolio-000?style=for-the-badge&logo=vercel&logoColor=white"/>
-</a>
-
----
-
-### 📄 MI CV
-
-<p align="center">
-  <a href="https://github.com/Gerson896/Gerson896/blob/main/HOJA%20DE%20VIDA%20GERSON%20CHAMORRO.pdf" target="_blank">
-    <img src="https://img.shields.io/badge/View%20Resume-FF69B4?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" />
-  </a>
-</p>
-
----
-
-## Currently Working On
-
-<img src="https://img.shields.io/badge/Computer%20Vision-Detection-ff6f00?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Web-Modular%20Apps-1f6feb?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Cloud-Deployment-0ea5e9?style=for-the-badge"/>
-
----
-
-## Highlights
-
-<img src="https://img.shields.io/badge/Scalable-Web%20Applications-success?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/AI-Systems-critical?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Cloud-Experience-blueviolet?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Software-Standards-important?style=for-the-badge"/>
-
-
-
-</div>
-
----
-
-### Contact:
-
-[![Linkedin Badge](https://img.shields.io/badge/-LinkedIn-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/gerson-ricardo-chamorro-coral-b68586308/)](https://www.linkedin.com/in/gerson-ricardo-chamorro-coral-b68586308/)
-[![Gmail Badge](https://img.shields.io/badge/-gersonchamoro@gmail.com-c14438?style=flat-square&logo=Gmail&logoColor=white&link=mailto:gersonchamoro@gmail.com)](mailto:gersonchamoro@gmail.com)
-
----
-
-<div align="center">
-
-# hey, i'm Gerson Chamorro
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=BD93F9&center=true&vCenter=true&width=435&lines=Full+Stack+Developer;Cloud+Enthusiast;AI+Builder;Always+Learning+New+Things"/>
-
-</div>
-
----
-
-<div align="center">
-
-# Mis estadísticas en Github
-
-<!-- GitHub Stats -->
-<img src="https://github-readme-stats.vercel.app/api?username=Gerson896&theme=dracula&hide_border=true&include_all_commits=true&count_private=true&border_radius=12&show_icons=true&hide=issues,stars" />
-
-<!-- Streak (opcional, quítalo si no te favorece) -->
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=Gerson896&theme=dracula&hide_border=true&border_radius=12" />
-
-<!-- Lenguajes más usados -->
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Gerson896&theme=dracula&hide_border=true&layout=compact&border_radius=12" />
-
-</div>
-
----
-
-## 🛠️ Tech Stack
-
-| | |
-|---|---|
-| Languages | ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Bash](https://img.shields.io/badge/bash-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) |
-| Frameworks & Tools | ![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![Apache Tomcat](https://img.shields.io/badge/apache%20tomcat-%23F8DC75.svg?style=for-the-badge&logo=apache-tomcat&logoColor=black) ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=for-the-badge&logo=apache&logoColor=white) |
-| Cloud & Hosting | ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white) ![Heroku](https://img.shields.io/badge/heroku-%23430098.svg?style=for-the-badge&logo=heroku&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white) |
-| Databases | ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) |
-| AI / ML | ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-%23D00000.svg?style=for-the-badge&logo=Keras&logoColor=white) |
-| Creative | ![Krita](https://img.shields.io/badge/Krita-203759?style=for-the-badge&logo=krita&logoColor=EEF37B) ![Clip Studio Paint](https://img.shields.io/badge/Clip%20Studio%20Paint-%23CFD3D3.svg?style=for-the-badge&logo=ClipStudioPaint&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Adobe Photoshop](https://img.shields.io/badge/photoshop-%2331A8FF.svg?style=for-the-badge&logo=adobe%20photoshop&logoColor=white) |
-| Version Control | ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) |
-
----
-
-<div align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Gerson896&theme=dracula&hide_border=true&area=true&custom_title=Contribution%20Graph" width="95%"/>
-
-<br>
-
-![](https://komarev.com/ghpvc/?username=Gerson896&color=bd93f9&style=for-the-badge&label=Profile+Views)
-
-</div>
-
----
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00C9FF,100:8A2BE2&height=120&section=footer"/>
-
-</div>
+<!-- Generado por tools/build.py: edita ese archivo, no este. -->
+<p align="center"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/hero.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/hero.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/hero.svg"><img src="assets/dark/desktop/hero.svg" width="100%" align="top" alt="Gerson Chamorro, ingeniero de software full stack"></picture><!--
+--><a href="https://gerson-chamorro-portfolio.web.app/"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/nav-1.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/nav-1.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/nav-1.svg"><img src="assets/dark/desktop/nav-1.svg" width="25%" align="top" alt="Portafolio"></picture></a><!--
+--><a href="HOJA%20DE%20VIDA%20GERSON%20CHAMORRO.pdf"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/nav-2.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/nav-2.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/nav-2.svg"><img src="assets/dark/desktop/nav-2.svg" width="25%" align="top" alt="CV"></picture></a><!--
+--><a href="https://www.linkedin.com/in/gerson-ricardo-chamorro-coral-b68586308/"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/nav-3.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/nav-3.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/nav-3.svg"><img src="assets/dark/desktop/nav-3.svg" width="25%" align="top" alt="Linkedin"></picture></a><!--
+--><a href="mailto:gersonchamoro@gmail.com"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/nav-4.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/nav-4.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/nav-4.svg"><img src="assets/dark/desktop/nav-4.svg" width="25%" align="top" alt="Correo"></picture></a><!--
+--><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/about.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/about.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/about.svg"><img src="assets/dark/desktop/about.svg" width="100%" align="top" alt="Sobre mí. Soy Gerson Chamorro, ingeniero de software enfocado en crear soluciones digitales que combinan orden, rendimiento y una presentación visual cuidada. Trabajo en frontend, backend y lógica de negocio para construir productos robustos, mantenibles y agradables de usar."></picture><!--
+--><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/ticker.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/ticker.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/ticker.svg"><img src="assets/dark/desktop/ticker.svg" width="100%" align="top" alt="Frontend, backend, APIs, bases de datos, cloud, interfaces y redes"></picture><!--
+--><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/work.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/work.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/work.svg"><img src="assets/dark/desktop/work.svg" width="100%" align="top" alt="Proyectos"></picture><!--
+--><a href="https://github.com/ZkSSJ/Brazino777"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/erp-casino.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/erp-casino.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/erp-casino.svg"><img src="assets/dark/desktop/erp-casino.svg" width="100%" align="top" alt="ERP CASINO: Gestión financiera, inventario y seguridad para un casino virtual. Proyecto en equipo. JAVASCRIPT + FIREBASE"></picture></a><!--
+--><a href="https://tablero-umb.web.app/"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/tablero-umb.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/tablero-umb.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/tablero-umb.svg"><img src="assets/dark/desktop/tablero-umb.svg" width="100%" align="top" alt="TABLERO UMB: Panel académico con seguimiento de tareas, calendario y progreso. DEMO EN VIVO"></picture></a><!--
+--><a href="https://gerson-chamorro-portfolio.web.app/#work"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/planer.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/planer.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/planer.svg"><img src="assets/dark/desktop/planer.svg" width="100%" align="top" alt="PLANER: Organizador de tareas y planificación diaria. PRODUCTIVIDAD + FIRESTORE"></picture></a><!--
+--><a href="https://github.com/Gerson896/umb-frontend-react"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/tareas-umb.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/tareas-umb.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/tareas-umb.svg"><img src="assets/dark/desktop/tareas-umb.svg" width="100%" align="top" alt="TAREAS UMB: Lista de tareas en React conectada a una API REST propia. REACT + PHP + POSTGRESQL + DOCKER"></picture></a><!--
+--><a href="https://github.com/Gerson896/Gerson896-pwa-sw-GMMM"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/pwa-offline.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/pwa-offline.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/pwa-offline.svg"><img src="assets/dark/desktop/pwa-offline.svg" width="100%" align="top" alt="PWA OFFLINE: App web con service worker, caché y página sin conexión. JAVASCRIPT + SERVICE WORKER"></picture></a><!--
+--><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/stack.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/stack.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/stack.svg"><img src="assets/dark/desktop/stack.svg" width="100%" align="top" alt="Stack. Lenguajes: JavaScript, TypeScript, Python. Frameworks: React, Next.js, Node.js, Django, FastAPI. Datos: MySQL, PostgreSQL, MongoDB, Firebase. Herramientas: Git, Docker, Google Cloud"></picture><!--
+--><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/actividad.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/actividad.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/actividad.svg"><img src="assets/dark/desktop/actividad.svg" width="100%" align="top" alt="Actividad en GitHub durante el último año"></picture><!--
+--><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/certs.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/certs.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/certs.svg"><img src="assets/dark/desktop/certs.svg" width="100%" align="top" alt="Certificaciones"></picture><!--
+--><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/certs-top.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/certs-top.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/certs-top.svg"><img src="assets/dark/desktop/certs-top.svg" width="100%" align="top" alt=""></picture><!--
+--><a href="https://www.credly.com/earner/earned/badge/0adf7f23-bab6-454c-8535-7b48d70625b7"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-1.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-1.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-1.svg"><img src="assets/dark/desktop/cert-1.svg" width="100%" align="top" alt="Google Cloud Computing Foundations Certificate, GOOGLE CLOUD, 2025"></picture></a><!--
+--><a href="https://www.credly.com/earner/earned/badge/7b544642-7508-44df-841a-9d7c1581bf2e"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-2.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-2.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-2.svg"><img src="assets/dark/desktop/cert-2.svg" width="100%" align="top" alt="Build a Secure Google Cloud Network, GOOGLE CLOUD, 2025"></picture></a><!--
+--><a href="https://www.credly.com/earner/earned/badge/198ad256-21cb-4fb9-b4c6-84a25fa229c9"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-3.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-3.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-3.svg"><img src="assets/dark/desktop/cert-3.svg" width="100%" align="top" alt="Implement Load Balancing on Compute Engine, GOOGLE CLOUD, 2025"></picture></a><!--
+--><a href="https://www.credly.com/earner/earned/badge/0e35fc62-b604-4c62-88d0-b9e9b6eaa093"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-4.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-4.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-4.svg"><img src="assets/dark/desktop/cert-4.svg" width="100%" align="top" alt="Prepare Data for ML APIs on Google Cloud, GOOGLE CLOUD, 2025"></picture></a><!--
+--><a href="https://www.credly.com/earner/earned/badge/8b09f7bb-16f4-4cd6-9ce3-7fcbfa179898"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-5.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-5.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-5.svg"><img src="assets/dark/desktop/cert-5.svg" width="100%" align="top" alt="Set Up an App Dev Environment on Google Cloud, GOOGLE CLOUD, 2025"></picture></a><!--
+--><a href="https://www.credly.com/earner/earned/badge/e6db01c9-978f-41a0-a7bc-6c9442c2e6e9"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-6.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-6.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-6.svg"><img src="assets/dark/desktop/cert-6.svg" width="100%" align="top" alt="CCNA: Switching, Routing, and Wireless Essentials, CISCO, 2025"></picture></a><!--
+--><a href="https://www.credly.com/earner/earned/badge/44c78404-1747-48ad-923b-eeb728219840"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-7.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-7.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-7.svg"><img src="assets/dark/desktop/cert-7.svg" width="100%" align="top" alt="CCNA: Introduction to Networks, CISCO, 2024"></picture></a><!--
+--><a href="https://www.6sigmastudy.com/certification/verify?type=SSYB&amp;number=1128509"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-8.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-8.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-8.svg"><img src="assets/dark/desktop/cert-8.svg" width="100%" align="top" alt="Six Sigma Yellow Belt (SSYB), 6SIGMASTUDY, 2025"></picture></a><!--
+--><a href="https://www.scrumstudy.com/certification/verify?type=SFC&amp;number=1048873"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/cert-9.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/cert-9.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/cert-9.svg"><img src="assets/dark/desktop/cert-9.svg" width="100%" align="top" alt="Scrum Fundamentals Certified (SFC), SCRUMSTUDY, 2024"></picture></a><!--
+--><a href="mailto:gersonchamoro@gmail.com"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/mobile/contact.svg"><source media="(max-width: 767px)" srcset="assets/dark/mobile/contact.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/desktop/contact.svg"><img src="assets/dark/desktop/contact.svg" width="100%" align="top" alt="Ahora o nunca. ¡Contáctame! ¿Tienes una idea, proyecto o propuesta? Hablemos."></picture></a></p>
